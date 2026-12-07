@@ -1,0 +1,98 @@
+{
+  "realm": "IAM-LAB",
+  "enabled": true,
+  "displayName": "IAM Laboratory",
+  "registrationAllowed": false,
+
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Full administrative access"
+      },
+      {
+        "name": "MANAGER",
+        "description": "Manager access"
+      },
+      {
+        "name": "USER",
+        "description": "Standard user access"
+      }
+    ]
+  },
+
+  "groups": [
+    {
+      "name": "Administrators",
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "name": "Managers",
+      "realmRoles": ["MANAGER"]
+    },
+    {
+      "name": "Students",
+      "realmRoles": ["USER"]
+    }
+  ],
+
+  "users": [
+    {
+      "username": "adminuser",
+      "enabled": true,
+      "email": "admin@example.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Admin123!",
+          "temporary": false
+        }
+      ],
+      "groups": ["/Administrators"]
+    },
+    {
+      "username": "manageruser",
+      "enabled": true,
+      "email": "manager@example.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Manager123!",
+          "temporary": false
+        }
+      ],
+      "groups": ["/Managers"]
+    },
+    {
+      "username": "studentuser",
+      "enabled": true,
+      "email": "student@example.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Student123!",
+          "temporary": false
+        }
+      ],
+      "groups": ["/Students"]
+    }
+  ],
+
+  "clients": [
+    {
+      "clientId": "iam-demo",
+      "name": "IAM Sample Application",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true
+    }
+  ]
+}
